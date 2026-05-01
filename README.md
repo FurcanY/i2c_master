@@ -48,29 +48,7 @@
                          scl_in_i   sda_in_i    ← Bus geri okuma
 ```
 
-## Dosya Yapısı
 
-```
-i2c_ip/
-├── src/
-│   ├── pkg/
-│   │   └── i2c_ip_pkg.sv       # Paket: parametreler, enumlar, structlar
-│   └── rtl/
-│       ├── fifo_parametric.sv   # Parametrik FWFT FIFO
-│       ├── i2c_master.sv        # I2C Master çekirdeği (FSM, SCL, FIFO)
-│       └── i2c_wb_wrapper.sv    # Wishbone B3 register wrapper
-├── tb/
-│   ├── i2c_ip_tb.sv            # Verilator testbench
-│   └── python/                  # Cocotb testleri (opsiyonel)
-├── scripts/
-│   └── Makefile.cocotb          # Cocotb build dosyası
-├── sim/
-│   ├── vcd/                     # VCD dalga formu çıktıları
-│   └── logs/                    # Simülasyon logları
-├── docs/                        # Ek dokümantasyon
-├── Makefile                     # Ana build sistemi
-└── README.md                    # Bu dosya
-```
 
 ## Register Haritası
 
@@ -126,6 +104,7 @@ CPU, I2C master'ı aşağıdaki Wishbone register'ları üzerinden kontrol eder:
 | `[5]` | RX_FULL — RX FIFO doldu |
 
 **Kesme formülü:** `irq_o = CTRL[IE] & |(IRQ_STATUS & IRQ_MASK)`
+> Şu anda kesme ile ilgili bir kullanım mevcut değildir. Daha sonrası için eklenmiştir.
 
 ## Open-Drain Çıkış Konvansiyonu
 
@@ -150,7 +129,19 @@ assign scl_in_i = SCL_pad;
 assign sda_in_i = SDA_pad;
 ```
 
+## Kullanım
 
+```bash
+make run # i2c master kullanımı bu make komutu ile yapılır
+make run-ssd # i2c wishbone wrapper kullanımı bu make komutu ile yapılır
+
+make wave #gtkwave dalgag formu açılır
+make wave-sdd
+
+make clean
+
+make cocotb # daha sonra python cocotb testbench doğrulaması için komut
+```
 
 ## Parametreler
 
