@@ -1,0 +1,33 @@
+[*]
+[*] GTKWave Analyzer v3.3.121 (w)1999-2024 BSI
+[*] Tue Apr 28 12:43:38 2026
+[*]
+[dumpfile] "/home/furkan-debian/RISC-V/SystemVerilog_Projects/i2c_ip/sim/vcd/ssd1306_trace.vcd"
+[dumpfile_mtime] "Tue Apr 28 12:43:01 2026"
+[dumpfile_size] 539232
+[savefile] "/home/furkan-debian/RISC-V/SystemVerilog_Projects/i2c_ip/sim/vcd/waveform.gtkw"
+[timestart] 321000
+[size] 1920 1000
+[pos] -1 -1
+*-17.400000 510000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 267
+[signals_width] 142
+[sst_expanded] 1
+[sst_vpaned_height] 294
+@28
+[color] 1
+i2c_wb_ssd1306_tb.clk
+i2c_wb_ssd1306_tb.wb_ack_o
+i2c_wb_ssd1306_tb.wb_cyc_i
+@23
+i2c_wb_ssd1306_tb.wb_adr_i[7:0]
+@22
+i2c_wb_ssd1306_tb.wb_dat_i[31:0]
+i2c_wb_ssd1306_tb.wb_dat_o[31:0]
+@28
+i2c_wb_ssd1306_tb.wb_err_o
+i2c_wb_ssd1306_tb.wb_sel_i[3:0]
+i2c_wb_ssd1306_tb.wb_stb_i
+i2c_wb_ssd1306_tb.wb_we_i
+[pattern_trace] 1
+[pattern_trace] 0

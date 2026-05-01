@@ -1,0 +1,12 @@
+SIM ?= verilator
+TOPLEVEL_LANG ?= verilog
+VERILOG_SOURCES += $(PWD)/src/pkg/i2c_ip_pkg.sv
+VERILOG_SOURCES += $(PWD)/src/rtl/fifo_parametric.sv
+VERILOG_SOURCES += $(PWD)/src/rtl/i2c_master.sv
+VERILOG_SOURCES += $(PWD)/src/rtl/i2c_wb_wrapper.sv
+TOPLEVEL = i2c_wb_wrapper
+MODULE   = tb.python.test_i2c_ip
+ifeq ($(SIM), verilator)
+	EXTRA_ARGS += --trace --trace-structs -DI2C_IP_DEBUG -Wno-UNUSEDSIGNAL -Wno-TIMESCALEMOD -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC
+endif
+include $(shell cocotb-config --makefiles)/Makefile.sim
