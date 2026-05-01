@@ -156,8 +156,10 @@ Tüm parametreler `i2c_ip_pkg.sv` paketinden gelir ve sentez/simülasyon sıras�
 | `SCL_DIV_FAST` | 62 | Fast Mode (400 kHz) prescale |
 | `TIMEOUT_VAL` | 1,250,000 | Timeout eşiği (clock çevrimi) |
 
+## Kullanım
+![alt text](./images/image.png)
 
-
+> 1.05.2026 Zamanında bulunan i2c kodlarının kaynak kullanımıdır.
 ---
 
 *Yazar: Furkan Yıldırım*
